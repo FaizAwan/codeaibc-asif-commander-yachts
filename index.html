@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER YACHTS — Luxury Charter, Commander City</title>
+<meta name="description" content="Premium yacht charter demo for Commander City. Sunset cruises, private parties and corporate charters on a navy-and-gold sea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#04101f; --navy2:#071a30; --navy3:#0b2544;
+  --gold:#c9a24b; --gold2:#e8c97a; --ivory:#f4ecd9; --mut:#9db4cc;
+  --line:rgba(201,162,75,.28); --card:rgba(11,37,68,.55);
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ivory);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding)) + 76px)}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;min-height:44px}
+h1,h2,h3,.serif{font-family:Cinzel,serif}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.demo-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);color:var(--gold2);white-space:nowrap;flex:none;
+  padding:6px 12px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(4,16,31,.55);backdrop-filter:blur(6px)}
+.demo-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* ---------- pinned scroll-dive hero ---------- */
+.dive{height:280vh;position:relative}
+.dive-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--navy)}
+.dive-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+  transform-origin:50% 58%;will-change:transform}
+.dive-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,31,.55),transparent 32%,transparent 55%,rgba(4,16,31,.88) 96%)}
+.dive-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;z-index:5}
+.brand{font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;font-size:.95rem}
+.brand span{color:var(--gold2)}
+.dive-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4;padding:0 16px;will-change:opacity,transform}
+.dive-title .over{letter-spacing:.55em;font-size:clamp(.65rem,2.4vw,.85rem);font-weight:800;color:var(--gold2);text-transform:uppercase;text-indent:.55em}
+.dive-title h1{font-size:clamp(3.4rem,15vw,11rem);font-weight:900;line-height:.95;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff8e6,#e8c97a 55%,#a97f2e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 34px rgba(0,0,0,.65))}
+.dive-title p{margin-top:14px;font-size:clamp(.95rem,3.4vw,1.2rem);color:#e9e2cf;max-width:34ch;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.dive-second{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;z-index:4;padding:0 20px 13svh;opacity:0;will-change:opacity,transform}
+.dive-second h2{font-size:clamp(1.9rem,7.5vw,4.2rem);font-weight:700;line-height:1.08;text-shadow:0 4px 30px rgba(0,0,0,.9)}
+.dive-second h2 em{color:var(--gold2);font-style:normal}
+.dive-second p{margin-top:12px;color:#dbe6f2;max-width:44ch;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.scroll-cue{position:absolute;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding)));left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold2);font-size:.68rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);display:block;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--navy2);overflow:hidden;padding:14px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee-track span{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;font-size:.85rem;color:var(--gold2);padding:0 26px;white-space:nowrap}
+.marquee-track b{color:var(--mut);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:84px 0 10px}
+.kicker{color:var(--gold2);font-size:.72rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase}
+.sec-head{max-width:640px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.9rem,6vw,3.2rem);font-weight:700;line-height:1.1;margin-top:12px}
+.sec-head p{color:var(--mut);margin-top:12px;line-height:1.65}
+.gold-rule{width:64px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:18px}
+
+/* fleet */
+.fleet{display:grid;gap:22px}
+.yacht{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.yacht-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+.yacht-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.yacht:hover .yacht-media img{transform:scale(1.06)}
+.yacht-media .price{position:absolute;left:14px;bottom:14px;background:rgba(4,16,31,.78);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:14px;padding:9px 14px}
+.price b{font-family:Cinzel,serif;color:var(--gold2);font-size:1.15rem}
+.price small{display:block;color:var(--mut);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.yacht-body{padding:22px}
+.yacht-body h3{font-size:1.45rem;letter-spacing:.06em}
+.yacht-body h3 span{color:var(--gold2)}
+.yacht-body>p{color:var(--mut);line-height:1.6;margin-top:8px;font-size:.95rem}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.specs li{list-style:none;border:1px solid rgba(157,180,204,.3);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:700;color:#d7e3f0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:999px;
+  padding:14px 26px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#9a742a);color:#1c1304;box-shadow:0 10px 28px rgba(201,162,75,.28)}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.yacht .btn{width:100%}
+
+/* experience split */
+.split{display:grid;gap:26px;align-items:center}
+.split-media{border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+.split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.exp-list{display:grid;gap:12px;margin-top:24px}
+.exp{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid rgba(157,180,204,.18);border-radius:18px;padding:18px;text-align:left;width:100%;color:inherit;cursor:pointer}
+.exp[aria-pressed="true"]{border-color:var(--gold);background:rgba(201,162,75,.1)}
+.exp .n{font-family:Cinzel,serif;color:var(--gold2);font-weight:900;font-size:1.05rem;padding-top:2px}
+.exp b{display:block;font-size:1rem}
+.exp small{color:var(--mut);line-height:1.5;display:block;margin-top:3px}
+.exp .from{margin-left:auto;text-align:right;flex:none}
+.exp .from b{color:var(--gold2);font-family:Cinzel,serif}
+.exp .from small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* routes */
+.routes{display:grid;gap:14px}
+.route{display:flex;align-items:center;gap:16px;border:1px solid rgba(157,180,204,.18);background:var(--card);border-radius:18px;padding:18px 20px}
+.route .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 0 5px rgba(201,162,75,.18)}
+.route b{font-family:Cinzel,serif;letter-spacing:.05em;font-size:1.02rem}
+.route p{color:var(--mut);font-size:.88rem;margin-top:2px;line-height:1.5}
+.route .dur{margin-left:auto;text-align:right;flex:none}
+.route .dur b{color:var(--gold2)}
+.route .dur small{display:block;color:var(--mut);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* booking */
+.book{background:linear-gradient(180deg,var(--navy2),var(--navy));border:1px solid var(--line);border-radius:28px;padding:28px 22px;position:relative;overflow:hidden}
+.book::before{content:"CHARTER";position:absolute;top:-14px;right:6px;font-family:Cinzel,serif;font-weight:900;font-size:4.6rem;color:rgba(201,162,75,.07);letter-spacing:.1em;pointer-events:none}
+.book h2{font-size:clamp(1.7rem,5.5vw,2.6rem);margin-top:12px}
+.book .sub{color:var(--mut);margin-top:10px;line-height:1.6;max-width:52ch}
+.form{display:grid;gap:18px;margin-top:28px;position:relative}
+.field label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:9px}
+.field select,.field input[type="date"],.field input[type="text"]{width:100%;background:rgba(4,16,31,.7);border:1px solid rgba(157,180,204,.35);
+  color:var(--ivory);border-radius:14px;padding:13px 15px;color-scheme:dark}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1px solid rgba(157,180,204,.35);background:rgba(4,16,31,.55);color:#d7e3f0;border-radius:999px;padding:11px 17px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c1304;border-color:transparent}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(4,16,31,.6);color:var(--gold2);font-size:1.3rem;cursor:pointer;flex:none}
+.stepper output{font-family:Cinzel,serif;font-size:1.5rem;font-weight:700;min-width:2ch;text-align:center}
+.stepper small{color:var(--mut)}
+.total{border-top:1px dashed var(--line);padding-top:18px;display:grid;gap:7px}
+.total .row{display:flex;justify-content:space-between;color:var(--mut);font-size:.92rem}
+.total .grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.total .grand b{font-family:Cinzel,serif;font-size:1.9rem;color:var(--gold2)}
+.err{color:#ff9d8a;font-size:.88rem;font-weight:700;display:none}
+.confirm{display:none;margin-top:22px;border:1px solid var(--gold);border-radius:20px;padding:22px;background:rgba(201,162,75,.08)}
+.confirm.show{display:block}
+.confirm h3{color:var(--gold2);font-size:1.3rem}
+.confirm dl{display:grid;gap:8px;margin:16px 0}
+.confirm dl div{display:flex;justify-content:space-between;gap:16px;font-size:.94rem}
+.confirm dt{color:var(--mut)} .confirm dd{font-weight:700;text-align:right}
+.confirm .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* amenities + faq */
+.amen{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.amen div{border:1px solid rgba(157,180,204,.18);background:var(--card);border-radius:18px;padding:20px}
+.amen svg{width:28px;height:28px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.amen b{display:block;margin-top:12px}
+.amen p{color:var(--mut);font-size:.88rem;line-height:1.55;margin-top:4px}
+details{border-bottom:1px solid rgba(157,180,204,.2);padding:6px 0}
+summary{cursor:pointer;font-weight:800;padding:14px 2px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold2);font-size:1.4rem;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);line-height:1.65;padding:0 2px 16px}
+
+footer{margin-top:90px;border-top:1px solid var(--line);background:var(--navy2);padding:44px 0 34px;text-align:center}
+footer .brand{font-size:1.2rem}
+footer p{color:var(--mut);font-size:.88rem;line-height:1.7;margin-top:12px;max-width:52ch;margin-inline:auto}
+
+/* sticky mobile CTA */
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:12px;align-items:center;
+  padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding)));
+  background:rgba(4,16,31,.86);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.cta-bar .from small{display:block;color:var(--mut);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
+.cta-bar .from b{font-family:Cinzel,serif;color:var(--gold2);font-size:1.05rem;white-space:nowrap}
+.cta-bar .btn{flex:1;white-space:nowrap;padding:14px 12px;font-size:.95rem}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:760px){
+  .fleet{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1.05fr 1fr}
+  .routes{grid-template-columns:1fr 1fr}
+  .amen{grid-template-columns:repeat(4,1fr)}
+  .form{grid-template-columns:1fr 1fr}
+  .form .full{grid-column:1/-1}
+  .book{padding:44px}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding))}
+  .cta-bar{display:none}
+  .dive-img{object-position:50% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.scroll-cue i{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= SCROLL-DIVE HERO ======= -->
+<header class="dive" id="dive">
+  <div class="dive-sticky">
+    <img class="dive-img" id="diveImg" src="__IMG0__" alt="Luxury superyacht cruising a dark navy sea at dusk, golden lights glowing" fetchpriority="high">
+    <div class="dive-shade"></div>
+    <div class="dive-top">
+      <div class="brand">COMMANDER <span>YACHTS</span></div>
+      <span class="demo-tag">Demo Charter</span>
+    </div>
+    <div class="dive-title" id="diveTitle">
+      <div class="over">Commander City · Private Charter</div>
+      <h1>YACHTS</h1>
+      <p>Samandar, sirf tumhare liye. A navy-and-gold sea, one yacht, and nobody else on the horizon.</p>
+    </div>
+    <div class="dive-second" id="diveSecond">
+      <h2>Scroll karo,<br>deck par <em>pohanch jao.</em></h2>
+      <p>Sunset cruises, birthday decks and boardroom charters — pick your yacht, pick your hour, the crew handles the rest.</p>
+    </div>
+    <div class="scroll-cue" id="scrollCue">Scroll<i></i></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<main>
+<!-- ======= FLEET ======= -->
+<section class="wrap" id="fleet">
+  <div class="sec-head reveal">
+    <div class="kicker">The Fleet</div>
+    <h2>Teen yachts.<br>Ek shaam tumhari.</h2>
+    <p>Every charter includes a licensed captain, crew, fuel for the route and a welcome drink on boarding. Prices below are demo rates for this showcase.</p>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="fleet" id="fleetGrid"></div>
+</section>
+
+<!-- ======= EXPERIENCES ======= -->
+<section class="wrap" id="experiences">
+  <div class="split">
+    <div class="split-media reveal">
+      <img id="expImg" src="__IMG1__" alt="Yacht flybridge lounge looking out over a golden sunset sea" loading="lazy">
+    </div>
+    <div class="reveal">
+      <div class="kicker">Experiences</div>
+      <h2 class="serif" style="font-size:clamp(1.9rem,6vw,3rem);line-height:1.12;margin-top:12px">Har mauqa,<br>ek deck.</h2>
+      <p style="color:var(--mut);line-height:1.65;margin-top:12px">Tap an occasion — it flows straight into your booking below.</p>
+      <div class="exp-list" id="expList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ROUTES ======= -->
+<section class="wrap" id="routes">
+  <div class="sec-head reveal">
+    <div class="kicker">Demo Routes</div>
+    <h2>Karachi coast,<br>golden hour included.</h2>
+    <p>Showcase routes along the Arabian Sea. Final route depends on weather and harbour permission on the day.</p>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="routes" id="routeGrid"></div>
+</section>
+
+<!-- ======= BOOKING ======= -->
+<section class="wrap" id="book">
+  <div class="book reveal">
+    <span class="demo-tag">Demo Booking — No Payment</span>
+    <h2>Apni charter book karo</h2>
+    <p class="sub">Choose a yacht, date and hour. This demo builds your charter summary instantly — nothing is charged and no real reservation is made.</p>
+
+    <form class="form" id="bookForm" novalidate>
+      <div class="field">
+        <label for="yachtSel">Yacht</label>
+        <select id="yachtSel"></select>
+      </div>
+      <div class="field">
+        <label for="dateIn">Date</label>
+        <input type="date" id="dateIn">
+      </div>
+      <div class="field full">
+        <label>Departure slot</label>
+        <div class="chips" id="slotChips"></div>
+      </div>
+      <div class="field">
+        <label>Guests</label>
+        <div class="stepper">
+          <button type="button" id="guestMinus" aria-label="Fewer guests">−</button>
+          <output id="guestOut">8</output>
+          <button type="button" id="guestPlus" aria-label="More guests">+</button>
+          <small id="guestCap"></small>
+        </div>
+      </div>
+      <div class="field">
+        <label>Hours on water</label>
+        <div class="chips" id="hourChips"></div>
+      </div>
+      <div class="field full">
+        <label>Extras (demo add-ons)</label>
+        <div class="chips" id="extraChips"></div>
+      </div>
+      <div class="field full">
+        <label for="nameIn">Your name</label>
+        <input type="text" id="nameIn" placeholder="e.g. Asif" autocomplete="name">
+      </div>
+      <div class="total full" id="totalBox"></div>
+      <p class="err full" id="errBox" role="alert"></p>
+      <button class="btn btn-gold full" type="submit" style="width:100%;font-size:1.05rem">Confirm Demo Charter ⚓</button>
+    </form>
+
+    <div class="confirm" id="confirmBox" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ======= AMENITIES ======= -->
+<section class="wrap">
+  <div class="sec-head reveal">
+    <div class="kicker">On Board</div>
+    <h2>Deck par sab kuch.</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="amen reveal">
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><b>Sunset Deck</b><p>Open flybridge lounge facing the golden hour, cushioned for the whole party.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 17h16M6 17l1.5-6h9L18 17M12 11V5M9 5h6"/></svg><b>Captain &amp; Crew</b><p>Licensed captain and deck crew on every charter — you just bring the guests.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 3v18M5 4h11l-2.5 3.5L16 11H5"/></svg><b>Private &amp; Yours</b><p>The whole yacht is booked for your group only. No strangers, no sharing.</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><b>Sound System</b><p>Deck speakers with Bluetooth — your playlist, sea breeze included.</p></div>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="wrap" style="padding-bottom:20px">
+  <div class="sec-head reveal">
+    <div class="kicker">Sawaal Jawaab</div>
+    <h2>Boarding se pehle.</h2>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="reveal">
+    <details><summary>Is this a real booking?</summary><p>No — COMMANDER YACHTS is a demo showcase for Commander City. Prices, routes and the booking form are illustrative; no payment is taken and no reservation is made.</p></details>
+    <details><summary>What should guests bring?</summary><p>Just yourselves. Soft-soled shoes are kindest to the teak deck, and a light jacket helps after sunset on open water.</p></details>
+    <details><summary>Can we bring our own food?</summary><p>In this demo, yes — or add the onboard catering extra and let the crew plate it on deck.</p></details>
+    <details><summary>What if the weather turns?</summary><p>The captain has the final call on safety. In a live service, a weather-cancelled charter would be rescheduled to the next calm slot.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">COMMANDER <span style="color:var(--gold2)">YACHTS</span></div>
+    <p>A premium yacht-charter demo for Commander City — navy sea, gold light, one unforgettable deck. All prices are demo rates; no real bookings or payments.</p>
+    <p style="margin-top:16px"><span class="demo-tag">Demo Showcase</span></p>
+  </div>
+</footer>
+
+<div class="cta-bar">
+  <div class="from"><small>Demo charters from</small><b>Rs 45,000 / hr</b></div>
+  <a class="btn btn-gold" href="#book">Charter Book Karo</a>
+</div>
+
+<script>
+(function(){
+"use strict";
+var PKR=function(n){return "Rs "+n.toLocaleString("en-PK")};
+
+/* ---------- data ---------- */
+var YACHTS=[
+ {id:"sunehra",name:"SUNEHRA",tag:"The Flagship",img:"__IMG2__",alt:"White flagship superyacht glowing amber at dusk",
+  desc:"Three decks of navy-and-gold calm. The one in every photo — flybridge lounge, salon and a stern deck made for sunset toasts.",
+  len:"118 ft",guests:30,cabins:5,rate:145000},
+ {id:"chaandni",name:"CHAANDNI",tag:"The Night Yacht",img:"__IMG3__",alt:"Yacht lit up at night in a calm marina, gold reflections on dark water",
+  desc:"Built for after-dark. Warm deck lighting, a mirror-calm marina exit and Karachi's skyline glittering off the stern.",
+  len:"86 ft",guests:20,cabins:4,rate:95000},
+ {id:"neelam",name:"NEELAM",tag:"The Day Cruiser",img:"__IMG4__",alt:"Top-down aerial view of a white yacht on turquoise sea",
+  desc:"Sun pads, a plunge pool and turquoise water all around. The daytime favourite for families and swim stops.",
+  len:"64 ft",guests:12,cabins:3,rate:45000}
+];
+var EXPERIENCES=[
+ {id:"sunset",name:"Sunset Cruise",desc:"Golden hour on the flybridge, city lights on the way back.",from:45000,img:"__IMG1__",alt:"Yacht flybridge lounge looking out over a golden sunset sea"},
+ {id:"birthday",name:"Birthday Deck",desc:"Cake, balloons and your playlist — the deck is your venue.",from:65000,img:"__IMG5__",alt:"Luxury yacht salon opening onto a teak deck at dusk"},
+ {id:"corporate",name:"Corporate Charter",desc:"A boardroom that moves. Client dinners and team evenings.",from:95000,img:"__IMG3__",alt:"Yacht lit up at night in a calm marina"},
+ {id:"wedding",name:"Wedding & Shoots",desc:"Nikah, walima entrances and pre-wedding shoots at sea.",from:145000,img:"__IMG2__",alt:"Flagship superyacht glowing amber at dusk"}
+];
+var ROUTES=[
+ {name:"Marina → Clifton Coast",desc:"Skyline views, gentle water, perfect first charter.",dur:"2 hrs"},
+ {name:"Marina → Manora Island",desc:"Harbour lights, lighthouse pass and open-sea air.",dur:"3 hrs"},
+ {name:"Marina → French Beach",desc:"A longer run down the coast with a swim stop.",dur:"4 hrs"},
+ {name:"Marina → Charna Island",desc:"The full-day adventure — clear water and snorkelling.",dur:"6 hrs"}
+];
+var SLOTS=["7:00 AM","11:00 AM","3:00 PM","5:30 PM Sunset","8:00 PM Night"];
+var EXTRAS=[
+ {id:"catering",name:"Onboard catering",price:25000},
+ {id:"cake",name:"Celebration cake",price:8000},
+ {id:"dj",name:"DJ & lights",price:30000},
+ {id:"photo",name:"Photo & drone",price:20000},
+ {id:"jetski",name:"Jet ski (1 hr)",price:18000}
+];
+
+/* ---------- marquee ---------- */
+var words=["SUNSET CRUISES","PRIVATE PARTIES","CORPORATE CHARTERS","WEDDING DECKS","KARACHI COAST","NAVY & GOLD"];
+var half=words.map(function(w){return "<span>"+w+" <b>⚓</b></span>"}).join("");
+document.getElementById("mq").innerHTML=half+half;
+
+/* ---------- fleet ---------- */
+var fleetGrid=document.getElementById("fleetGrid");
+fleetGrid.innerHTML=YACHTS.map(function(y){
+ return '<article class="yacht reveal"><div class="yacht-media"><img src="'+y.img+'" alt="'+y.alt+'" loading="lazy">'
+  +'<div class="price"><b>'+PKR(y.rate)+'</b><small>demo rate / hour</small></div></div>'
+  +'<div class="yacht-body"><h3>'+y.name+' <span>· '+y.tag+'</span></h3><p>'+y.desc+'</p>'
+  +'<ul class="specs"><li>'+y.len+'</li><li>'+y.guests+' guests</li><li>'+y.cabins+' cabins</li><li>Captain & crew</li></ul>'
+  +'<button class="btn btn-gold" type="button" data-book="'+y.id+'">Book '+y.name+'</button></div></article>';
+}).join("");
+
+/* ---------- experiences ---------- */
+var expList=document.getElementById("expList"),expImg=document.getElementById("expImg");
+var state={yacht:"neelam",slot:"5:30 PM Sunset",guests:8,hours:2,extras:{},exp:"sunset"};
+expList.innerHTML=EXPERIENCES.map(function(e,i){
+ return '<button class="exp" type="button" data-exp="'+e.id+'" aria-pressed="'+(e.id===state.exp)+'">'
+  +'<span class="n">0'+(i+1)+'</span><span><b>'+e.name+'</b><small>'+e.desc+'</small></span>'
+  +'<span class="from"><small>from</small><b>'+PKR(e.from)+'</b></span></button>';
+}).join("");
+expList.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-exp]");if(!b)return;
+ state.exp=b.getAttribute("data-exp");
+ expList.querySelectorAll(".exp").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+ var e=EXPERIENCES.filter(function(x){return x.id===state.exp})[0];
+ expImg.src=e.img;expImg.alt=e.alt;
+});
+
+/* ---------- routes ---------- */
+document.getElementById("routeGrid").innerHTML=ROUTES.map(function(r){
+ return '<div class="route reveal"><span class="dot"></span><div><b>'+r.name+'</b><p>'+r.desc+'</p></div>'
+  +'<div class="dur"><b>'+r.dur+'</b><small>round trip</small></div></div>';
+}).join("");
+
+/* ---------- booking form ---------- */
+var yachtSel=document.getElementById("yachtSel");
+yachtSel.innerHTML=YACHTS.map(function(y){
+ return '<option value="'+y.id+'">'+y.name+' — '+y.tag+' · '+PKR(y.rate)+'/hr (demo)</option>';
+}).join("");
+yachtSel.value=state.yacht;
+
+function chips(el,items,getVal,setVal){
+ el.innerHTML=items.map(function(it){
+  var v=typeof it==="string"?it:it.id,label=typeof it==="string"?it:it.label;
+  return '<button type="button" class="chip" data-v="'+v+'" aria-pressed="'+(getVal()===v)+'">'+label+'</button>';
+ }).join("");
+ el.addEventListener("click",function(ev){
+  var b=ev.target.closest(".chip");if(!b)return;
+  setVal(b.getAttribute("data-v"));
+  el.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+  render();
+ });
+}
+chips(document.getElementById("slotChips"),SLOTS,function(){return state.slot},function(v){state.slot=v});
+chips(document.getElementById("hourChips"),
+ [1,2,3,4,6].map(function(h){return{id:String(h),label:h+(h===1?" hour":" hours")}}),
+ function(){return String(state.hours)},function(v){state.hours=parseInt(v,10)});
+
+var extraChips=document.getElementById("extraChips");
+extraChips.innerHTML=EXTRAS.map(function(x){
+ return '<button type="button" class="chip" data-x="'+x.id+'" aria-pressed="false">'+x.name+' · +'+PKR(x.price)+'</button>';
+}).join("");
+extraChips.addEventListener("click",function(ev){
+ var b=ev.target.closest(".chip");if(!b)return;
+ var id=b.getAttribute("data-x");
+ state.extras[id]=!state.extras[id];
+ b.setAttribute("aria-pressed",state.extras[id]?"true":"false");
+ render();
+});
+
+var guestOut=document.getElementById("guestOut"),guestCap=document.getElementById("guestCap");
+function yacht(){return YACHTS.filter(function(y){return y.id===state.yacht})[0]}
+document.getElementById("guestMinus").addEventListener("click",function(){state.guests=Math.max(1,state.guests-1);render()});
+document.getElementById("guestPlus").addEventListener("click",function(){state.guests=Math.min(yacht().guests,state.guests+1);render()});
+yachtSel.addEventListener("change",function(){
+ state.yacht=yachtSel.value;
+ if(state.guests>yacht().guests)state.guests=yacht().guests;
+ render();
+});
+fleetGrid.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-book]");if(!b)return;
+ state.yacht=b.getAttribute("data-book");yachtSel.value=state.yacht;
+ if(state.guests>yacht().guests)state.guests=yacht().guests;
+ render();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});
+});
+
+var dateIn=document.getElementById("dateIn");
+var today=new Date();dateIn.min=today.toISOString().slice(0,10);
+
+function totals(){
+ var y=yacht(),base=y.rate*state.hours;
+ var ex=EXTRAS.filter(function(x){return state.extras[x.id]});
+ var exSum=ex.reduce(function(s,x){return s+x.price},0);
+ return{y:y,base:base,ex:ex,exSum:exSum,grand:base+exSum};
+}
+function render(){
+ guestOut.textContent=state.guests;
+ guestCap.textContent="max "+yacht().guests+" on "+yacht().name;
+ var t=totals();
+ var rows='<div class="row"><span>'+t.y.name+' · '+state.hours+(state.hours===1?" hour":" hours")+' × '+PKR(t.y.rate)+'</span><span>'+PKR(t.base)+'</span></div>';
+ t.ex.forEach(function(x){rows+='<div class="row"><span>'+x.name+'</span><span>'+PKR(x.price)+'</span></div>'});
+ rows+='<div class="grand"><span>Demo total</span><b>'+PKR(t.grand)+'</b></div>'
+      +'<div class="row"><span>Captain, crew & route fuel included · no payment taken</span></div>';
+ document.getElementById("totalBox").innerHTML=rows;
+}
+render();
+
+document.getElementById("bookForm").addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var err=document.getElementById("errBox"),name=document.getElementById("nameIn").value.trim();
+ if(!dateIn.value){err.textContent="Pehle date choose karo — phir deck tumhara.";err.style.display="block";dateIn.focus();return}
+ err.style.display="none";
+ var t=totals();
+ var exp=EXPERIENCES.filter(function(e){return e.id===state.exp})[0];
+ var ref="CY-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ var dateNice=new Date(dateIn.value+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ var box=document.getElementById("confirmBox");
+ box.innerHTML='<h3>⚓ Demo charter ready'+(name?", "+name:"")+'!</h3>'
+  +'<dl>'
+  +'<div><dt>Booking ref (demo)</dt><dd>'+ref+'</dd></div>'
+  +'<div><dt>Yacht</dt><dd>'+t.y.name+' · '+t.y.tag+'</dd></div>'
+  +'<div><dt>Occasion</dt><dd>'+exp.name+'</dd></div>'
+  +'<div><dt>Date & slot</dt><dd>'+dateNice+' · '+state.slot+'</dd></div>'
+  +'<div><dt>Guests / hours</dt><dd>'+state.guests+' guests · '+state.hours+' hrs</dd></div>'
+  +(t.ex.length?'<div><dt>Extras</dt><dd>'+t.ex.map(function(x){return x.name}).join(", ")+'</dd></div>':"")
+  +'<div><dt>Demo total</dt><dd>'+PKR(t.grand)+'</dd></div>'
+  +'</dl>'
+  +'<p style="color:var(--mut);line-height:1.6;font-size:.92rem">Ye sirf demo summary hai — koi real booking ya payment nahi hui. Screenshot le lo, doston ko dikhao, samandar ka plan banao.</p>'
+  +'<div class="actions" style="margin-top:16px"><button class="btn btn-gold" type="button" id="copyBtn">Copy Summary</button>'
+  +'<a class="btn btn-ghost" href="#fleet">Fleet Dobara Dekho</a></div>';
+ box.classList.add("show");
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("copyBtn").addEventListener("click",function(){
+  var txt="COMMANDER YACHTS (Demo Charter)\nRef: "+ref+"\nYacht: "+t.y.name+" ("+t.y.tag+")\nOccasion: "+exp.name
+   +"\nDate: "+dateNice+" · "+state.slot+"\nGuests: "+state.guests+" · Hours: "+state.hours
+   +(t.ex.length?"\nExtras: "+t.ex.map(function(x){return x.name}).join(", "):"")
+   +"\nDemo total: "+PKR(t.grand)+"\n(Demo only — no real booking or payment.)";
+  var btn=this;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(function(){btn.textContent="Copied ✓"},function(){btn.textContent="Copy nahi hua"});
+  }else{btn.textContent="Copy nahi hua"}
+ });
+});
+
+/* ---------- scroll dive ---------- */
+var dive=document.getElementById("dive"),img=document.getElementById("diveImg"),
+    title=document.getElementById("diveTitle"),second=document.getElementById("diveSecond"),
+    cue=document.getElementById("scrollCue");
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ticking=false;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function diveFrame(){
+ ticking=false;
+ var rect=dive.getBoundingClientRect();
+ var total=dive.offsetHeight-window.innerHeight;
+ var p=total>0?clamp(-rect.top/total):0;
+ var mobile=window.innerWidth<760;
+ var base=mobile?1.35:1.05;
+ var scale=base+p*(mobile?1.5:1.45);
+ img.style.transform="scale("+scale.toFixed(3)+") translateY("+(-p*4).toFixed(2)+"%)";
+ var tOut=clamp(p/0.38);
+ title.style.opacity=String(1-tOut);
+ title.style.transform="translateY("+(-tOut*70)+"px) scale("+(1+tOut*0.12)+")";
+ var sIn=clamp((p-0.45)/0.35);
+ second.style.opacity=String(sIn);
+ second.style.transform="translateY("+((1-sIn)*46)+"px)";
+ cue.style.opacity=String(1-clamp(p/0.15));
+}
+if(!reduced){
+ window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(diveFrame)}},{passive:true});
+ window.addEventListener("resize",diveFrame);
+}
+diveFrame();
+
+/* ---------- reveals ---------- */
+var io=new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
